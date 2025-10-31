@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Perfil - Docente</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <header>
+        <nav class="navbar">
+            <div class="nav-container">
+                <h1 class="logo"><a href="index.html">Yachay T'inkiy</a></h1>
+                <div class="nav-buttons">
+                    <button class="btn-secondary" onclick="location.href='crearCurso.html'">+ Crear Curso</button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div class="profile-container">
+            <!-- Sidebar -->
+            <div class="profile-sidebar">
+                <div class="profile-avatar">MR</div>
+                <h3>María Rodriguez</h3>
+                <p>maria.rodriguez@email.com</p>
+                <p>Miembro desde: Enero 2025</p>
+
+                <div class="section" style="margin-top: 2rem;">
+                    <h2>Estadísticas</h2>
+                    <ul style="list-style: none; padding: 0;">
+                        <li><strong>Cursos:</strong> <span id="total-cursos">0</span></li>
+                        <li><strong>Estudiantes:</strong> <span id="total-estudiantes">0</span></li>
+                        <li><strong>Ingresos:</strong> <span id="ingresos">S/ 0.00</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Contenido principal -->
+            <div class="profile-content">
+                <div class="section">
+                    <h2>Mis Cursos</h2>
+                    <p style="color: var(--gray); margin-bottom: 1.5rem;">
+                        Gestiona tus cursos: edítalos, elimínalos o revisa su rendimiento.
+                    </p>
+
+                    <div id="cursos-lista">
+                        <!-- Los cursos se cargarán aquí dinámicamente -->
+                        <p style="text-align: center; color: var(--gray);">No tienes cursos aún.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Yachay T'inkiy</h3>
+                <p>La plataforma de e-learning líder adaptada al contexto peruano.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Enlaces Rápidos</h3>
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="CatalogoCursos.html">Cursos</a></li>
+                    <li><a href="#">Certificados</a></li>
+                    <li><a href="#">Precios</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Soporte</h3>
+                <ul>
+                    <li><a href="#">Centro de Ayuda</a></li>
+                    <li><a href="#">Contáctanos</a></li>
+                    <li><a href="#">Preguntas Frecuentes</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Legal</h3>
+                <ul>
+                    <li><a href="#">Términos de Servicio</a></li>
+                    <li><a href="#">Política de Privacidad</a></li>
+                    <li><a href="#">Política de Cookies</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>© 2023 Yachay T'inkiy - Todos los derechos reservados</p>
+        </div>
+    </footer>
+
+    <!-- Script para cargar cursos -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const lista = document.getElementById('cursos-lista');
+            const totalCursosEl = document.getElementById('total-cursos');
+            const totalEstudiantesEl = document.getElementById('total-estudiantes');
+            const ingresosEl = document.getElementById('ingresos');
+
+            let cursos = JSON.parse(localStorage.getItem('cursosDocente')) || [];
+
+            // Actualizar estadísticas
+            totalCursosEl.textContent = cursos.length;
+
+            const totalEstudiantes = cursos.reduce((sum, c) => sum + c.estudiantes, 0);
+            totalEstudiantesEl.textContent = totalEstudiantes;
+
+            const ingresos = cursos
+                .filter(c => c.precio !== 'Gratis')
+                .reduce((sum, c) => {
+                    const monto = parseFloat(c.precio.replace('S/ ', '')) || 0;
+                    return sum + (monto * c.estudiantes);
+                }, 0);
+            ingresosEl.textContent = `S/ ${ingresos.toFixed(2)}`;
+
+            // Mostrar cursos
+            if (cursos.length === 0) {
+                lista.innerHTML = '<p style="text-align: center; color: var(--gray);">No tienes cursos aún. <a href="crear-curso.html" style="color: var(--primary);">Crea tu primer curso</a>.</p>';
+            } else {
+                lista.innerHTML = ''; // Limpiar mensaje inicial
+                cursos.forEach(curso => {
+                    const cursoEl = document.createElement('div');
+                    cursoEl.className = 'course-item';
+                    cursoEl.innerHTML = `
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                            <h3>${curso.titulo}</h3>
+                            <div style="display: flex; gap: 0.5rem;">
+                                <button class="btn-small btn-secondary" onclick="editarCurso('${curso.id}')">Editar</button>
+                                <button class="btn-small btn-secondary" style="background-color: #dc3545; color: white; border: none;" 
+                                        onclick="eliminarCurso('${curso.id}')">Eliminar</button>
+                            </div>
+                        </div>
+                        <div class="course-meta">
+                            <span>📚 ${curso.categoria}</span>
+                            <span>📅 ${curso.duracion}h</span>
+                            <span>👨‍🎓 ${curso.estudiantes} estudiantes</span>
+                            <span>💰 ${curso.precio}</span>
+                            <span>✅ ${curso.estado}</span>
+                        </div>
+                        <p>${curso.descripcion}</p>
+                    `;
+                    lista.appendChild(cursoEl);
+                });
+            }
+        });
+
+        // Funciones de edición y eliminación
+        function editarCurso(id) {
+            alert('Funcionalidad de edición en desarrollo. ID: ' + id);
+            // Aquí podrías redirigir a "editar-curso.html?id=" + id
+        }
+
+        function eliminarCurso(id) {
+            if (confirm('¿Estás seguro de eliminar este curso? Esta acción no se puede deshacer.')) {
+                let cursos = JSON.parse(localStorage.getItem('cursosDocente')) || [];
+                cursos = cursos.filter(c => c.id !== id);
+                localStorage.setItem('cursosDocente', JSON.stringify(cursos));
+                location.reload(); // Recargar para reflejar cambios
+            }
+        }
+    </script>
+</body>
+</html>

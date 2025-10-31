@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ver Curso - Yachay T'inkiy</title>
+    <link rel="stylesheet" href="estilos.css" />
+    <style>
+      .course-detail-container {
+        max-width: 900px;
+        margin: 2rem auto;
+        padding: 2rem;
+        background-color: white;
+        border-radius: 12px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+      }
+
+      .course-header {
+        display: flex;
+        gap: 2rem;
+        margin-bottom: 2rem;
+      }
+
+      @media (max-width: 768px) {
+        .course-header {
+          flex-direction: column;
+        }
+      }
+
+      .course-image {
+        width: 300px;
+        height: 200px;
+        border-radius: 8px;
+        object-fit: cover;
+        flex-shrink: 0;
+      }
+
+      .course-info h1 {
+        font-size: 1.8rem;
+        color: var(--dark);
+        margin-bottom: 0.5rem;
+      }
+
+      .course-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        margin-bottom: 1rem;
+        color: #6c757d;
+        font-size: 0.95rem;
+      }
+
+      .course-actions {
+        margin-top: 1.5rem;
+        text-align: right;
+      }
+
+      .btn-enroll {
+        background-color: var(--primary);
+        color: white;
+        padding: 0.8rem 2rem;
+        font-size: 1.1rem;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: background-color 0.3s;
+      }
+
+      .btn-enroll:hover {
+        background-color: #c1121f;
+      }
+
+      .btn-enroll:disabled {
+        background-color: #adb5bd;
+        cursor: not-allowed;
+      }
+
+      .section-title {
+        font-size: 1.5rem;
+        color: var(--dark);
+        margin: 2rem 0 1.2rem;
+        padding-bottom: 0.5rem;
+        border-bottom: 2px solid var(--accent);
+      }
+
+      .module-item {
+        background-color: var(--light-gray);
+        padding: 1rem;
+        border-radius: 8px;
+        margin-bottom: 1rem;
+      }
+
+      .lesson-item {
+        padding: 0.5rem 0.8rem;
+        background-color: white;
+        margin: 0.4rem 0;
+        border-left: 3px solid var(--primary);
+        border-radius: 4px;
+      }
+
+      .enrolled-message {
+        margin-top: 1.5rem;
+        padding: 1rem;
+        background-color: #dfffdf;
+        border: 1px solid #a8dadc;
+        border-radius: 8px;
+        text-align: center;
+        color: #1d3557;
+        font-weight: 500;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <nav class="navbar">
+        <div class="nav-container">
+          <h1 class="logo"><a href="index.html">Yachay T'inkiy</a></h1>
+          <div class="nav-buttons">
+            <button
+              class="btn-secondary"
+              onclick="location.href='CatalogoCursos.html'"
+            >
+              Catálogo
+            </button>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <div class="course-detail-container" id="course-content">
+        <!-- Contenido cargado dinámicamente -->
+        <p style="text-align: center; color: var(--gray)">Cargando curso...</p>
+      </div>
+    </main>
+
+    <footer>
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>Yachay T'inkiy</h3>
+          <p>La plataforma de e-learning líder adaptada al contexto peruano.</p>
+        </div>
+        <div class="footer-section">
+          <h3>Enlaces Rápidos</h3>
+          <ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="CatalogoCursos.html">Cursos</a></li>
+            <li><a href="#">Certificados</a></li>
+            <li><a href="#">Precios</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h3>Soporte</h3>
+          <ul>
+            <li><a href="#">Centro de Ayuda</a></li>
+            <li><a href="#">Contáctanos</a></li>
+            <li><a href="#">Preguntas Frecuentes</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h3>Legal</h3>
+          <ul>
+            <li><a href="#">Términos de Servicio</a></li>
+            <li><a href="#">Política de Privacidad</a></li>
+            <li><a href="#">Política de Cookies</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="copyright">
+        <p>© 2023 Yachay T'inkiy - Todos los derechos reservados</p>
+      </div>
+    </footer>
+
+    <script>
+      const urlParams = new URLSearchParams(window.location.search);
+      const cursoId = urlParams.get("id");
+
+      if (!cursoId) {
+        document.getElementById("course-content").innerHTML = `
+                <p style="color: red;">Curso no encontrado.</p>
+                <a href="CatalogoCursos.html" class="btn-secondary">Volver al catálogo</a>
+            `;
+        throw new Error("ID de curso no proporcionado");
+      }
+
+      // Cargar cursos
+      const cursos = JSON.parse(localStorage.getItem("cursosDocente")) || [];
+
+      const curso = cursos.find((c) => c.id === cursoId);
+
+      if (!curso) {
+        document.getElementById("course-content").innerHTML = `
+                <p style="color: red;">Curso no encontrado.</p>
+                <a href="CatalogoCursos.html" class="btn-secondary">Volver al catálogo</a>
+            `;
+        throw new Error("Curso no encontrado");
+      }
+
+      // Verificar si ya está inscrito
+      const estudiantesInscritos =
+        JSON.parse(localStorage.getItem("inscripciones")) || [];
+      const yaInscrito = estudiantesInscritos.some(
+        (item) =>
+          item.cursoId === cursoId && item.email === "estudiante@demo.com"
+      ); // Simulación de usuario
+
+      // Generar estructura de módulos
+      let modulosHTML = "";
+      if (curso.modulos && curso.modulos.length > 0) {
+        curso.modulos.forEach((mod) => {
+          let leccionesHTML = "";
+          mod.lecciones.forEach((lec) => {
+            leccionesHTML += `<div class="lesson-item">${lec.titulo} <small>(${lec.duracion})</small></div>`;
+          });
+          modulosHTML += `
+                    <div class="module-item">
+                        <strong>${mod.nombre}</strong>
+                        ${leccionesHTML}
+                    </div>
+                `;
+        });
+      } else {
+        modulosHTML = "<p>No hay módulos definidos.</p>";
+      }
+
+      // Mostrar contenido
+      document.getElementById("course-content").innerHTML = `
+            <div class="course-header">
+                <img src="${curso.portada}" alt="Portada de ${
+        curso.titulo
+      }" class="course-image">
+                <div class="course-info">
+                    <h1>${curso.titulo}</h1>
+                    <p><strong>Por María Rodriguez</strong></p>
+                    <div class="course-meta">
+                        <span>📚 ${curso.categoria}</span>
+                        <span>📅 ${curso.duracion} horas</span>
+                        <span>🎯 Nivel: ${curso.nivel}</span>
+                        <span>👥 ${
+                          curso.estudiantes
+                        } estudiantes inscritos</span>
+                        <span>💰 ${curso.precio}</span>
+                    </div>
+                    <p>${curso.descripcion}</p>
+                </div>
+            </div>
+
+            <div class="course-actions">
+                <button id="enroll-btn" class="btn-enroll" ${
+                  yaInscrito ? "disabled" : ""
+                }>
+                    ${yaInscrito ? "✅ Ya inscrito" : "👉 Inscribirse ahora"}
+                </button>
+            </div>
+
+            ${
+              yaInscrito
+                ? `
+                <div class="enrolled-message">
+                    ¡Felicitaciones! Ya estás inscrito en este curso. Puedes comenzar a aprender cuando quieras.
+                </div>
+            `
+                : ""
+            }
+
+            <h2 class="section-title">Contenido del Curso</h2>
+            ${modulosHTML}
+        `;
+
+      // Manejar inscripción
+      const enrollBtn = document.getElementById("enroll-btn");
+      if (enrollBtn && !yaInscrito) {
+        enrollBtn.addEventListener("click", () => {
+          // En una app real: usaría auth de usuario
+          const nuevaInscripcion = {
+            cursoId: cursoId,
+            titulo: curso.titulo,
+            estudianteEmail: "estudiante@demo.com", // Simulado
+            fecha: new Date().toLocaleDateString("es-PE"),
+          };
+
+          // Guardar inscripción
+          const inscripciones =
+            JSON.parse(localStorage.getItem("inscripciones")) || [];
+          inscripciones.push(nuevaInscripcion);
+          localStorage.setItem("inscripciones", JSON.stringify(inscripciones));
+
+          // Aumentar contador de estudiantes
+          curso.estudiantes += 1;
+          // Actualizar en la lista de cursos
+          const index = cursos.findIndex((c) => c.id === cursoId);
+          cursos[index] = curso;
+          localStorage.setItem("cursosDocente", JSON.stringify(cursos));
+
+          // Actualizar botón
+          enrollBtn.textContent = "✅ Ya inscrito";
+          enrollBtn.disabled = true;
+
+          // Mostrar mensaje
+          document.querySelector(".course-actions").insertAdjacentHTML(
+            "afterend",
+            `
+                    <div class="enrolled-message">
+                        ¡Te has inscrito exitosamente en <strong>${curso.titulo}</strong>!
+                    </div>
+                `
+          );
+
+          // Recargar para reflejar cambios
+          setTimeout(() => location.reload(), 1500);
+        });
+      }
+
+      // Ejemplo: cuando el estudiante completa una lección
+      const progreso =
+        JSON.parse(localStorage.getItem("progresoEstudiante")) || {};
+      if (!progreso[cursoId]) progreso[cursoId] = { leccionesCompletadas: [] };
+      if (!progreso[cursoId].leccionesCompletadas.includes(leccionId)) {
+        progreso[cursoId].leccionesCompletadas.push(leccionId);
+        localStorage.setItem("progresoEstudiante", JSON.stringify(progreso));
+      }
+    </script>
+  </body>
+</html>

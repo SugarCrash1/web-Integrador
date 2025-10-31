@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crear Curso - Yachay T'inkiy</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="nav-container">
+                <h1 class="logo"><a href="index.html">Yachay T'inkiy</a></h1>
+                <div class="nav-buttons">
+                    <button class="btn-secondary" onclick="location.href='perfilDocente.html'">Mi Perfil</button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div class="course-form-container">
+            <form class="course-form" id="create-course-form">
+
+                <h2>Crear Nuevo Curso</h2>
+                <p>Llena los detalles del curso y estructura sus módulos y lecciones.</p>
+
+                <div class="form-row">
+                    <div class="form-group full-width">
+                        <label for="course-title">Título del Curso</label>
+                        <input type="text" id="course-title" name="title" placeholder="Ej: Introducción a la Programación en Python" required>
+                        <p class="input-hint">Máximo 80 caracteres. Sé claro y atractivo.</p>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group half-width">
+                        <label for="category">Categoría</label>
+                        <select id="category" name="category" required>
+                            <option value="" disabled selected>Selecciona una categoría</option>
+                            <option value="programacion">Programación</option>
+                            <option value="matematicas">Matemáticas</option>
+                            <option value="historia">Historia del Perú</option>
+                            <option value="empresas">Emprendimiento</option>
+                            <option value="idiomas">Idiomas</option>
+                            <option value="finanzas">Finanzas Personales</option>
+                            <option value="educacion">Educación</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group half-width">
+                        <label for="level">Nivel del Curso</label>
+                        <select id="level" name="level" required>
+                            <option value="" disabled selected>Selecciona el nivel</option>
+                            <option value="principiante">Principiante</option>
+                            <option value="intermedio">Intermedio</option>
+                            <option value="avanzado">Avanzado</option>
+                            <option value="todos">Todos los niveles</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Descripción del Curso</label>
+                    <textarea id="description" name="description" rows="4" placeholder="Describe brevemente qué aprenderán los estudiantes..." maxlength="500" required></textarea>
+                    <p class="input-hint">Máximo 500 caracteres. Destaca objetivos y beneficios.</p>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group half-width">
+                        <label for="duration">Duración Aproximada (horas)</label>
+                        <input type="number" id="duration" name="duration" min="1" max="200" placeholder="Ej: 12" required>
+                        <p class="input-hint">Total estimado de horas de aprendizaje.</p>
+                    </div>
+
+                    <div class="form-group half-width">
+                        <label for="price">Precio (S/) <span style="font-size: 0.9rem; color: #6c757d;">(opcional)</span></label>
+                        <input type="number" id="price" name="price" min="0" step="0.50" placeholder="Gratis si no se completa">
+                        <p class="input-hint">Deja en blanco para curso gratuito.</p>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="cover-upload">Portada del Curso</label>
+                    <input type="file" id="cover-upload" accept="image/*">
+                    <div class="image-preview" id="image-preview"></div>
+                    <p class="input-hint">Recomendado: 1200x600 px. JPG o PNG.</p>
+                </div>
+
+                <div class="modules-section">
+                    <h3>Estructura del Curso</h3>
+                    <p style="color: var(--gray); font-size: 0.9rem; margin-bottom: 1rem;">
+                        Agrega módulos y lecciones para organizar tu contenido.
+                    </p>
+
+                    <div id="modules-container">
+                        <div class="module-item">
+                            <div class="module-header">
+                                <input type="text" placeholder="Nombre del módulo (ej: Fundamentos)" style="font-weight: 600; width: 70%;">
+                                <button type="button" class="add-lesson-btn">+ Añadir lección</button>
+                            </div>
+                            <div class="lesson-list">
+                                <div class="lesson-item">
+                                    <input type="text" placeholder="Título de la lección (ej: ¿Qué es Python?)">
+                                    <span>🎥 Video</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="button" class="add-module-btn" id="add-module-btn">+ Añadir otro módulo</button>
+                </div>
+
+                <div class="course-actions">
+                    <button type="button" class="btn-secondary btn-draft">Guardar como borrador</button>
+                    <button type="submit" class="btn-primary">Publicar Curso</button>
+                </div>
+
+            </form>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Yachay T'inkiy</h3>
+                <p>La plataforma de e-learning líder adaptada al contexto peruano.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Enlaces Rápidos</h3>
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="CatalogoCursos.html">Cursos</a></li>
+                    <li><a href="#">Certificados</a></li>
+                    <li><a href="#">Precios</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Soporte</h3>
+                <ul>
+                    <li><a href="#">Centro de Ayuda</a></li>
+                    <li><a href="#">Contáctanos</a></li>
+                    <li><a href="#">Preguntas Frecuentes</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Legal</h3>
+                <ul>
+                    <li><a href="#">Términos de Servicio</a></li>
+                    <li><a href="#">Política de Privacidad</a></li>
+                    <li><a href="#">Política de Cookies</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>© 2023 Yachay T'inkiy - Todos los derechos reservados</p>
+        </div>
+    </footer>
+</body>
+<script>
+// Función para generar ID único
+function generarId() {
+  return 'curso_' + Date.now() + Math.random().toString(36).substr(2, 9);
+}
+
+// Manejo del formulario
+document.getElementById('create-course-form').addEventListener('submit', function(e) {
+  e.preventDefault();
+
+  // Capturar datos del formulario
+  const title = document.getElementById('course-title').value;
+  const category = document.getElementById('category').value;
+  const level = document.getElementById('level').value;
+  const description = document.getElementById('description').value;
+  const duration = document.getElementById('duration').value;
+  const price = document.getElementById('price').value || 'Gratis';
+  const imageInput = document.getElementById('cover-upload');
+  let imageUrl = 'https://via.placeholder.com/600x200?text=Curso+Sin+Portada';
+
+  // Si hay imagen, usar Data URL
+  if (imageInput.files && imageInput.files[0]) {
+    const reader = new FileReader();
+    reader.onload = function(ev) {
+      imageUrl = ev.target.result;
+
+      // Guardar curso con imagen cargada
+      guardarCurso(title, category, level, description, duration, price, imageUrl);
+    };
+    reader.readAsDataURL(imageInput.files[0]);
+  } else {
+    // Guardar sin imagen nueva
+    guardarCurso(title, category, level, description, duration, price, imageUrl);
+  }
+});
+
+function guardarCurso(title, category, level, description, duration, price, imageUrl) {
+  const nuevoCurso = {
+    id: generarId(),
+    titulo: title,
+    categoria: category,
+    nivel: level,
+    descripcion: description,
+    duracion: duration,
+    precio: price === '0' || price === '' ? 'Gratis' : `S/ ${parseFloat(price).toFixed(2)}`,
+    estudiantes: 0,
+    estado: 'Activo',
+    portada: imageUrl,
+    fecha: new Date().toLocaleDateString('es-PE'),
+    modulos: []
+  };
+
+  // Recuperar cursos existentes o inicializar
+  let cursos = JSON.parse(localStorage.getItem('cursosDocente')) || [];
+  cursos.push(nuevoCurso);
+  localStorage.setItem('cursosDocente', JSON.stringify(cursos));
+
+  // Redirigir al perfil
+  alert('🎉 ¡Curso creado y guardado exitosamente!');
+  window.location.href = 'perfilDocente.html';
+}
+</script>
+<script>
+    // Vista previa de portada
+    document.getElementById('cover-upload').addEventListener('change', function(e) {
+        if (e.target.files[0]) {
+            const reader = new FileReader();
+            reader.onload = function(ev) {
+                document.getElementById('image-preview').style.backgroundImage = `url(${ev.target.result})`;
+            };
+            reader.readAsDataURL(e.target.files[0]);
+        }
+    });
+
+    // Función para añadir lección
+    function addLesson(lessonList) {
+        const count = lessonList.children.length + 1;
+        const lessonItem = document.createElement('div');
+        lessonItem.className = 'lesson-item';
+        lessonItem.innerHTML = `
+            <input type="text" placeholder="Título de la lección ${count}" value="Lección ${count}">
+            <div style="display: flex; gap: 0.5rem;">
+                <span>🎥 Video</span>
+                <button type="button" class="btn-small delete-lesson" style="background-color: #dc3545; color: white;">🗑️</button>
+            </div>
+        `;
+        lessonList.appendChild(lessonItem);
+
+        // Botón eliminar lección
+        lessonItem.querySelector('.delete-lesson').addEventListener('click', () => {
+            if (confirm('¿Eliminar esta lección?')) {
+                lessonItem.remove();
+                reindexLessons(lessonList); // Renumerar tras eliminar
+            }
+        });
+    }
+
+    // Renumerar lecciones después de eliminar
+    function reindexLessons(lessonList) {
+        Array.from(lessonList.children).forEach((item, index) => {
+            const input = item.querySelector('input');
+            input.value = `Lección ${index + 1}`;
+        });
+    }
+
+    // Añadir nuevo módulo
+    function addModule() {
+        const container = document.getElementById('modules-container');
+        const moduleNumber = container.children.length + 1;
+
+        const newModule = document.createElement('div');
+        newModule.className = 'module-item';
+        newModule.dataset.moduleIndex = moduleNumber - 1;
+
+        newModule.innerHTML = `
+            <div class="module-header">
+                <input type="text" placeholder="Módulo ${moduleNumber}: Introducción" value="Módulo ${moduleNumber}">
+                <div style="display: flex; gap: 0.5rem;">
+                    <button type="button" class="add-lesson-btn">+ Lección</button>
+                    <button type="button" class="btn-small delete-module" style="background-color: #dc3545; color: white;">🗑️</button>
+                </div>
+            </div>
+            <div class="lesson-list"></div>
+        `;
+
+        container.appendChild(newModule);
+
+        // Botón: añadir lección
+        newModule.querySelector('.add-lesson-btn').addEventListener('click', () => {
+            addLesson(newModule.querySelector('.lesson-list'));
+        });
+
+        // Botón: eliminar módulo
+        newModule.querySelector('.delete-module').addEventListener('click', () => {
+            if (confirm('¿Eliminar este módulo y todas sus lecciones?')) {
+                newModule.remove();
+            }
+        });
+
+        // Añadir una lección inicial automáticamente
+        addLesson(newModule.querySelector('.lesson-list'));
+    }
+
+    // Botón principal: añadir módulo
+    document.getElementById('add-module-btn').addEventListener('click', addModule);
+
+    // Inicializar con un módulo
+    document.addEventListener('DOMContentLoaded', () => {
+        addModule(); // Un módulo por defecto
+    });
+
+    // Generar ID único
+    function generarId() {
+        return 'curso_' + Date.now() + Math.random().toString(36).substr(2, 9);
+    }
+
+    // Guardar curso con estructura completa
+    document.getElementById('create-course-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        const title = document.getElementById('course-title').value;
+        const category = document.getElementById('category').value;
+        const level = document.getElementById('level').value;
+        const description = document.getElementById('description').value;
+        const duration = document.getElementById('duration').value;
+        const priceInput = document.getElementById('price').value;
+        const price = priceInput === '' || priceInput === '0' ? 'Gratis' : `S/ ${parseFloat(priceInput).toFixed(2)}`;
+        const imageInput = document.getElementById('cover-upload');
+        let imageUrl = 'https://via.placeholder.com/600x200?text=Curso+Sin+Portada';
+
+        if (imageInput.files && imageInput.files[0]) {
+            const reader = new FileReader();
+            reader.onload = function(ev) {
+                imageUrl = ev.target.result;
+                guardarCursoConModulos(title, category, level, description, duration, price, imageUrl);
+            };
+            reader.readAsDataURL(imageInput.files[0]);
+        } else {
+            guardarCursoConModulos(title, category, level, description, duration, price, imageUrl);
+        }
+    });
+
+    function guardarCursoConModulos(title, category, level, description, duration, price, imageUrl) {
+        const modulos = [];
+        const container = document.getElementById('modules-container');
+
+        Array.from(container.children).forEach((moduloEl, idx) => {
+            const nombre = moduloEl.querySelector('input[type="text"]').value || `Módulo ${idx + 1}`;
+            const lecciones = [];
+
+            const leccionesEls = moduloEl.querySelectorAll('.lesson-item');
+            leccionesEls.forEach((lec, i) => {
+                const titulo = lec.querySelector('input').value || `Lección ${i + 1}`;
+                lecciones.push({
+                    orden: i + 1,
+                    titulo: titulo,
+                    tipo: 'video',
+                    duracion: '5-10 min' // Podrías agregar input después
+                });
+            });
+
+            modulos.push({
+                orden: idx + 1,
+                nombre: nombre,
+                lecciones: lecciones
+            });
+        });
+
+        const nuevoCurso = {
+            id: generarId(),
+            titulo: title,
+            categoria: category,
+            nivel: level,
+            descripcion: description,
+            duracion: duration,
+            precio: price,
+            estudiantes: 0,
+            estado: 'Activo',
+            portada: imageUrl,
+            fecha: new Date().toLocaleDateString('es-PE'),
+            modulos: modulos  
+        };
+
+        const cursos = JSON.parse(localStorage.getItem('cursosDocente')) || [];
+        cursos.push(nuevoCurso);
+        localStorage.setItem('cursosDocente', JSON.stringify(cursos));
+
+        alert(`🎉 ¡Curso "${title}" creado con ${modulos.length} módulos y ${modulos.reduce((sum, m) => sum + m.lecciones.length, 0)} lecciones!`);
+        window.location.href = 'perfilDocente.html';
+    }
+</script>
+<!-- Reemplaza solo el <script> dentro de perfilDocente.html -->
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const lista = document.getElementById('cursos-lista');
+        const totalCursosEl = document.getElementById('total-cursos');
+        const totalEstudiantesEl = document.getElementById('total-estudiantes');
+        const ingresosEl = document.getElementById('ingresos');
+
+        let cursos = JSON.parse(localStorage.getItem('cursosDocente')) || [];
+
+        // Sincronizar estudiantes desde inscripciones
+        const inscripciones = JSON.parse(localStorage.getItem('inscripciones')) || [];
+        
+        // Reiniciar conteo
+        cursos.forEach(curso => {
+            const count = inscripciones.filter(i => i.cursoId === curso.id).length;
+            curso.estudiantes = count; // Actualizar número real
+        });
+
+        // Guardar actualización
+        localStorage.setItem('cursosDocente', JSON.stringify(cursos));
+
+        totalCursosEl.textContent = cursos.length;
+
+        const totalEstudiantes = cursos.reduce((sum, c) => sum + c.estudiantes, 0);
+        totalEstudiantesEl.textContent = totalEstudiantes;
+
+        const ingresos = cursos
+            .filter(c => c.precio !== 'Gratis')
+            .reduce((sum, c) => {
+                const monto = parseFloat(c.precio.replace('S/ ', '')) || 0;
+                return sum + (monto * c.estudiantes);
+            }, 0);
+        ingresosEl.textContent = `S/ ${ingresos.toFixed(2)}`;
+
+        if (cursos.length === 0) {
+            lista.innerHTML = '<p style="text-align: center; color: var(--gray);">No tienes cursos aún. <a href="crearCurso.html" style="color: var(--primary);">Crea tu primer curso</a>.</p>';
+        } else {
+            lista.innerHTML = '';
+            cursos.forEach(curso => {
+                const cursoEl = document.createElement('div');
+                cursoEl.className = 'course-item';
+
+                let estructuraHTML = '';
+                if (curso.modulos && curso.modulos.length > 0) {
+                    estructuraHTML += `<details style="margin-top: 0.8rem; font-size: 0.9rem; color: #555;">
+                        <summary>Ver estructura (${curso.modulos.length} módulos)</summary>
+                        <ul style="margin-top: 0.5rem;">`;
+
+                    curso.modulos.forEach(mod => {
+                        estructuraHTML += `<li><strong>${mod.nombre}</strong> (${mod.lecciones.length} lecciones)</li>`;
+                    });
+
+                    estructuraHTML += `</ul></details>`;
+                }
+
+                cursoEl.innerHTML = `
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                        <h3>${curso.titulo}</h3>
+                        <div style="display: flex; gap: 0.5rem;">
+                            <button class="btn-small btn-secondary" onclick="editarCurso('${curso.id}')">Editar</button>
+                            <button class="btn-small btn-secondary" style="background-color: #dc3545; color: white; border: none;"
+                                    onclick="eliminarCurso('${curso.id}')">Eliminar</button>
+                        </div>
+                    </div>
+                    <div class="course-meta">
+                        <span>📚 ${curso.categoria}</span>
+                        <span>📅 ${curso.duracion}h</span>
+                        <span>👨‍🎓 ${curso.estudiantes} estudiantes</span>
+                        <span>💰 ${curso.precio}</span>
+                        <span>✅ ${curso.estado}</span>
+                    </div>
+                    <p>${curso.descripcion}</p>
+                    ${estructuraHTML}
+                `;
+                lista.appendChild(cursoEl);
+            });
+        }
+    });
+
+    function editarCurso(id) {
+        alert('Edición en desarrollo. ID: ' + id);
+    }
+
+    function eliminarCurso(id) {
+        if (confirm('¿Eliminar este curso?')) {
+            let cursos = JSON.parse(localStorage.getItem('cursosDocente')) || [];
+            cursos = cursos.filter(c => c.id !== id);
+            localStorage.setItem('cursosDocente', JSON.stringify(cursos));
+            location.reload();
+        }
+    }
+</script>
+</html>

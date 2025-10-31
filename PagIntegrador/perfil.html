@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Perfil - Yachay T'inkiy</title>
+    <link rel="stylesheet" href="estilos.css">
+    <style>
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 1rem;
+            background-color: var(--light);
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .stat-value {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="nav-container">
+                <h1 class="logo"><a href="index.html">Yachay T'inkiy</a></h1>
+                <div class="nav-buttons">
+                    <button class="btn-secondary" onclick="location.href='CatalogoCursos.html'">Catálogo de Cursos</button>
+                    <button class="btn-primary" onclick="location.href='inicioSesion.html'">Cerrar sesión</button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div class="profile-container">
+            <!-- Sidebar -->
+            <div class="profile-sidebar">
+                <div class="profile-avatar">MR</div>
+                <div class="profile-info">
+                    <h2>María Rodriguez</h2>
+                    <p>maria.rodriguez@email.com</p>
+                    <p class="member-since">Miembro desde: Enero 2025</p>
+                </div>
+            </div>
+
+            <!-- Contenido principal -->
+            <div class="profile-content">
+                <!-- Cursos en progreso -->
+                <div class="section">
+                    <h2>Mis Cursos en Progreso</h2>
+                    <div id="cursos-progreso">
+                        <!-- Se llenará dinámicamente -->
+                        <p style="color: var(--gray); text-align: center;">No estás inscrito en ningún curso aún.</p>
+                    </div>
+                </div>
+
+                <!-- Certificados -->
+                <div class="section">
+                    <h2>Mis Certificados</h2>
+                    <div id="certificados-lista">
+                        <!-- Se llenará dinámicamente -->
+                        <p style="color: var(--gray); text-align: center;">No has obtenido certificados aún.</p>
+                    </div>
+                </div>
+
+                <!-- Estadísticas -->
+                <div class="section">
+                    <h2>Estadísticas</h2>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <div class="stat-value" id="cursos-completados">0</div>
+                            <div class="stat-label">Cursos completados</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value" id="cursos-progreso-count">0</div>
+                            <div class="stat-label">En progreso</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value" id="horas-estudiadas">0h</div>
+                            <div class="stat-label">Horas estudiadas</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value" id="certificados-count">0</div>
+                            <div class="stat-label">Certificados</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Yachay T'inkiy</h3>
+                <p>La plataforma de e-learning líder adaptada al contexto peruano.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Enlaces Rápidos</h3>
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="CatalogoCursos.html">Cursos</a></li>
+                    <li><a href="#">Certificados</a></li>
+                    <li><a href="#">Precios</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Soporte</h3>
+                <ul>
+                    <li><a href="#">Centro de Ayuda</a></li>
+                    <li><a href="#">Contáctanos</a></li>
+                    <li><a href="#">Preguntas Frecuentes</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Legal</h3>
+                <ul>
+                    <li><a href="#">Términos de Servicio</a></li>
+                    <li><a href="#">Política de Privacidad</a></li>
+                    <li><a href="#">Política de Cookies</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>© 2023 Yachay T'inkiy - Todos los derechos reservados</p>
+        </div>
+    </footer>
+
+    <!-- Script funcional -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Simular usuario autenticado
+            const userEmail = 'maria.rodriguez@email.com'; // En producción: obtener de auth
+
+            // Cargar datos
+            const cursosDocente = JSON.parse(localStorage.getItem('cursosDocente')) || [];
+            const inscripciones = JSON.parse(localStorage.getItem('inscripciones')) || [];
+            const progreso = JSON.parse(localStorage.getItem('progresoEstudiante')) || {};
+            const certificados = JSON.parse(localStorage.getItem('certificados')) || [];
+
+            // Filtrar cursos inscritos por este usuario
+            const cursosInscritos = inscripciones
+                .filter(i => i.estudianteEmail === userEmail)
+                .map(i => ({
+                    ...cursosDocente.find(c => c.id === i.cursoId),
+                    progresoId: i.cursoId
+                }))
+                .filter(Boolean);
+
+            // === 1. Mostrar cursos en progreso ===
+            const contenedorProgreso = document.getElementById('cursos-progreso');
+            contenedorProgreso.innerHTML = '';
+
+            let totalLeccionesVistas = 0;
+            let totalHorasEstimadas = 0;
+
+            if (cursosInscritos.length === 0) {
+                contenedorProgreso.innerHTML = '<p style="color: var(--gray); text-align: center;">No estás inscrito en ningún curso aún.</p>';
+            } else {
+                cursosInscritos.forEach(curso => {
+                    const modulos = curso.modulos || [];
+                    const totalLecciones = modulos.reduce((sum, m) => sum + (m.lecciones?.length || 0), 0);
+                    const leccionesVistas = progreso[curso.progresoId]?.leccionesCompletadas?.length || 0;
+                    const porcentaje = totalLecciones > 0 ? Math.round((leccionesVistas / totalLecciones) * 100) : 0;
+
+                    // Acumular para estadísticas
+                    totalLeccionesVistas += leccionesVistas;
+                    totalHorasEstimadas += (parseInt(curso.duracion) || 0) * (porcentaje / 100);
+
+                    // Añadir tarjeta de curso
+                    const courseItem = document.createElement('div');
+                    courseItem.className = 'course-item';
+                    courseItem.innerHTML = `
+                        <h3 class="course-title">${curso.titulo}</h3>
+                        <div class="course-progress">
+                            <span class="progress-text">${leccionesVistas} de ${totalLecciones} lecciones</span>
+                            <button class="btn-small" onclick="location.href='ver-curso.html?id=${curso.id}'">Continuar Curso</button>
+                        </div>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar" style="width: ${porcentaje}%"></div>
+                        </div>
+                        <span class="progress-text">${porcentaje}% completado</span>
+                    `;
+                    contenedorProgreso.appendChild(courseItem);
+                });
+            }
+
+            // === 2. Mostrar certificados ===
+            const certificadosLista = document.getElementById('certificados-lista');
+            certificadosLista.innerHTML = '';
+
+            const misCertificados = certificados.filter(c => c.estudianteEmail === userEmail);
+
+            if (misCertificados.length === 0) {
+                certificadosLista.innerHTML = '<p style="color: var(--gray); text-align: center;">No has obtenido certificados aún.</p>';
+            } else {
+                misCertificados.forEach(cert => {
+                    const certEl = document.createElement('div');
+                    certEl.className = 'certificate-item';
+                    certEl.innerHTML = `
+                        <div class="certificate-info">
+                            <h3>${cert.cursoTitulo}</h3>
+                            <p>Completado: ${cert.fecha}</p>
+                        </div>
+                        <button class="btn-small" onclick="descargarCertificado('${cert.id}')">Descargar PDF</button>
+                    `;
+                    certificadosLista.appendChild(certEl);
+                });
+            }
+
+            // === 3. Actualizar estadísticas ===
+            document.getElementById('cursos-completados').textContent = misCertificados.length;
+            document.getElementById('cursos-progreso-count').textContent = cursosInscritos.length - misCertificados.length;
+            document.getElementById('horas-estudiadas').textContent = `${Math.round(totalHorasEstimadas)}h`;
+            document.getElementById('certificados-count').textContent = misCertificados.length;
+        });
+
+        // Simular descarga de certificado
+        function descargarCertificado(id) {
+            alert('📄 Descargando tu certificado... (en una app real sería un PDF)');
+            // Aquí iría la lógica para generar o descargar el PDF
+        }
+    </script>
+</body>
+</html>
